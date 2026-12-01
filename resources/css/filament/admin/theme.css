@@ -1,0 +1,33 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../vendor/filament/**/*.blade.php';
+@source '../../../../vendor/bezhansalleh/**/*.blade.php';
+
+/* ---------------------------------------------------------------------------
+   Mobile interface version — see docs/AQAR_COLOR_SYSTEM_AR.md §9.
+   Colours are injected per panel as --primary-* by PanelPalette (mode-aware),
+   so these rules only handle layout comfort: larger touch targets and tighter
+   gutters on small screens.
+   --------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .fi-main {
+        padding-inline: 0.75rem;
+    }
+
+    .fi-btn,
+    .fi-sidebar-item-button,
+    .fi-icon-btn {
+        min-height: 44px;
+    }
+
+    .fi-page-header,
+    .fi-header {
+        padding-block: 0.75rem;
+    }
+}
+
+html.ui-mobile .fi-sidebar-item-button {
+    border-radius: 0.75rem;
+}

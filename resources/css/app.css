@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* Public-site color system — see docs/AQAR_COLOR_SYSTEM_AR.md.
+   Blue (#2563eb) is the deliberate brand anchor for the public pages; each
+   Filament panel has its own distinct `primary` palette instead (configured
+   in app/Providers/Filament/*PanelProvider.php). Dark mode for public pages is
+   driven by the `.dark` class on <html> (see layouts/app.blade.php), so any
+   future brand-color change should start in the @theme block below, not in
+   individual Blade files. */
+
+/* `primary-*` utilities (bg-primary-700, ring-primary-500, text-primary-600...)
+   are used across ~8 public forms/components (property-detail, submission
+   and request forms, review forms, latest-news, the tax estimator, wishlist)
+   but Tailwind only generates a utility class for a color scale that's
+   actually declared -- with none defined, every one of these classes
+   compiled to nothing, rendering several primary action buttons (e.g.
+   "Send Inquiry") completely transparent. Matches this brand's existing
+   #2563eb (badge-sale, theme-color) at the 600 step, using Tailwind's own
+   "blue" scale for the rest so hover/focus/text variants all line up. */
+@theme {
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+}
+
+:root {
+    --font-arabic: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+[dir="rtl"] body {
+    font-family: var(--font-arabic);
+}
+
+.property-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.property-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+    color: #ffffff;
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.03);
+}
+
+.badge-featured {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+}
+
+.badge-sale {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.badge-rent {
+    background-color: #059669;
+    color: #ffffff;
+}
+
+/* Respect the OS/browser-level "reduce motion" preference. Most animation
+   on this site comes from Tailwind's transition-, duration-, and animate-
+   utility classes applied directly in Blade (hover states, property-card
+   lift, modal/dropdown transitions, etc.) rather than from a handful of
+   named classes, so overriding every one of them individually in Blade
+   is not practical; this single rule catches all of them, plus the
+   transform-based hovers defined above, without touching any view file. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Interface versions (see docs/AQAR_COLOR_SYSTEM_AR.md §9)
+   Desktop keeps the brand blue; the mobile version gets its own teal identity.
+   Tailwind v4 utilities read var(--color-primary-*), so overriding the tokens
+   on <html class="ui-mobile"> recolours every primary-* utility at runtime —
+   no second stylesheet or Vite entry is needed.
+   --------------------------------------------------------------------------- */
+html.ui-mobile {
+    --color-primary-50: #f0fdfa;
+    --color-primary-100: #ccfbf1;
+    --color-primary-200: #99f6e4;
+    --color-primary-300: #5eead4;
+    --color-primary-400: #2dd4bf;
+    --color-primary-500: #14b8a6;
+    --color-primary-600: #0d9488;
+    --color-primary-700: #0f766e;
+    --color-primary-800: #115e59;
+    --color-primary-900: #134e4a;
+}
+
+.ui-mobile-header {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fffe 100%);
+}
+
+.dark .ui-mobile-header {
+    background: linear-gradient(180deg, #111827 0%, #0f766e1a 100%);
+}
+
+.ui-mobile-main {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ui-mobile-main .container,
+.ui-mobile-main [class*="max-w-7xl"] {
+    padding-inline: 1rem;
+}
+
+.ui-mobile-tabbar {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -6px 20px -8px rgb(15 23 42 / 0.18);
+}
+
+/* Fix double arrow on custom select dropdowns */
+select.appearance-none,
+select[style*="background-image: none"] {
+    background-image: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+
